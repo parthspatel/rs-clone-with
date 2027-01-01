@@ -1,0 +1,5 @@
+error: unknown `clone_with` option; expected `no_patch`
+ --> tests/ui/unknown_option.rs:4:14
+  |
+4 | #[clone_with(nope)]
+  |              ^^^^

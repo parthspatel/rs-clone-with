@@ -2,7 +2,6 @@ use clone_with::CloneWith;
 
 #[cfg(test)]
 mod tests {
-    use std::sync::Mutex;
     use super::*;
 
     #[derive(Debug, Clone, CloneWith)]
