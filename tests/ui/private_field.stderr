@@ -1,0 +1,17 @@
+error[E0624]: method `with_balance` is private
+ --> tests/ui/private_field.rs:23:21
+  |
+ 4 |     #[derive(Clone, CloneWith)]
+   |                     --------- private method defined here
+...
+23 |     let _ = account.with_balance(1_000_000);
+   |                     ^^^^^^^^^^^^ private method
+
+error[E0624]: method `balance` is private
+ --> tests/ui/private_field.rs:24:28
+  |
+ 4 |     #[derive(Clone, CloneWith)]
+   |                     --------- private method defined here
+...
+24 |     let _ = account.with().balance(1_000_000).build();
+   |                            ^^^^^^^ private method

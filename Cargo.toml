@@ -1,12 +1,16 @@
 [package]
 name = "clone_with"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 authors = ["Parth Patel <parthspatel.nj@gmail.com>"]
 description = "A rust procedural macro to clone a struct with some fields changed."
 license = "MIT"
 repository = "https://github.com/parthspatel/rs-clone-with"
 readme = "README.md"
+rust-version = "1.78"
+keywords = ["clone", "derive", "builder", "setters", "macro"]
+categories = ["rust-patterns", "development-tools::procedural-macro-helpers"]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
 
 [lib]
 name = "clone_with"
@@ -17,3 +21,6 @@ proc-macro = true
 syn = "2.0"
 quote = "1.0"
 proc-macro2 = "1.0"
+
+[dev-dependencies]
+trybuild = "1.0"

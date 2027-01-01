@@ -1,0 +1,5 @@
+error: `CloneWith` cannot be derived for enums, only for structs with named fields
+ --> tests/ui/enum.rs:4:6
+  |
+4 | enum Shape {
+  |      ^^^^^

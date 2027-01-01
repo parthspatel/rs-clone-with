@@ -22,17 +22,15 @@ mod sample_usage {
             has_a_pet: false,
         };
 
-        let updated = original
-            .with_id(42)
-            .with_name("John Smith".to_string());
+        let updated = original.with_id(42).with_name("John Smith".to_string());
 
         assert_eq!(original.id, 0);
         assert_eq!(original.name, "".to_string());
-        assert_eq!(original.has_a_pet, false);
+        assert!(!original.has_a_pet);
 
         assert_eq!(updated.id, 42);
         assert_eq!(updated.name, "John Smith".to_string());
-        assert_eq!(updated.has_a_pet, false);
+        assert!(!updated.has_a_pet);
 
         updated.print_greeting();
 

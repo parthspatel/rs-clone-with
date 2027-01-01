@@ -1,0 +1,5 @@
+error: a field named `build` clashes with the patch builder's `build` method; add `#[clone_with(no_patch)]` to the struct to turn the patch builder off
+ --> tests/ui/build_field.rs:5:5
+  |
+5 |     build: u32,
+  |     ^^^^^
