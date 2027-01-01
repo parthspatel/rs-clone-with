@@ -48,7 +48,7 @@ fn main() {
     assert_eq!(original.id, 0);
     assert_eq!(renamed.name, "John Smith");
     assert_eq!(updated.id, 42);
-    assert_eq!(updated.has_a_pet, false);
+    assert!(!updated.has_a_pet);
 }
 ```
 

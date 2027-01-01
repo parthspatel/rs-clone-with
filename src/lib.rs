@@ -14,9 +14,9 @@
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
 use quote::{format_ident, quote, quote_spanned};
-use syn::spanned::Spanned;
 use syn::ext::IdentExt;
 use syn::punctuated::Punctuated;
+use syn::spanned::Spanned;
 use syn::{
     parse_macro_input, parse_quote, Data, DeriveInput, Field, Fields, GenericParam, Ident, Token,
     Visibility,
@@ -136,8 +136,8 @@ fn named_fields(input: &DeriveInput) -> syn::Result<&Punctuated<Field, Token![,]
 
 /// Decides how visible a generated setter is, given the field it sets.
 ///
-/// TODO(you): this is the crate's encapsulation policy, and it is yours to set.
-/// The current choice mirrors the field: a private field gets a private setter.
+/// It mirrors the field, so a private field gets a private setter and deriving
+/// `CloneWith` never widens access to a struct's internals.
 fn setter_visibility(field: &Field) -> Visibility {
     field.vis.clone()
 }
@@ -222,9 +222,7 @@ fn expand_patch(
 
     // The patch borrows the original, so it takes one extra lifetime up front.
     let mut patch_generics = input.generics.clone();
-    patch_generics
-        .params
-        .insert(0, parse_quote!('__clone_with));
+    patch_generics.params.insert(0, parse_quote!('__clone_with));
     let (patch_impl_generics, patch_ty_generics, patch_where_clause) =
         patch_generics.split_for_impl();
 

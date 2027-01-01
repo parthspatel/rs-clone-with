@@ -56,8 +56,14 @@ fn patch_changes_only_the_named_fields() {
         .c(Counted::new(30).0)
         .build();
 
-    assert_eq!((original.a.value, original.b.value, original.c.value), (1, 2, 3));
-    assert_eq!((updated.a.value, updated.b.value, updated.c.value), (10, 2, 30));
+    assert_eq!(
+        (original.a.value, original.b.value, original.c.value),
+        (1, 2, 3)
+    );
+    assert_eq!(
+        (updated.a.value, updated.b.value, updated.c.value),
+        (10, 2, 30)
+    );
 }
 
 #[test]
@@ -197,7 +203,10 @@ fn setters_follow_field_visibility() {
 
     // `with_balance` and `.with().balance(..)` are private: see tests/ui/private_field.rs.
     let renamed = account.with_name("b".to_string()).with().tier(2).build();
-    assert_eq!((renamed.name.as_str(), renamed.tier, renamed.balance()), ("b", 2, 0));
+    assert_eq!(
+        (renamed.name.as_str(), renamed.tier, renamed.balance()),
+        ("b", 2, 0)
+    );
     assert_eq!(account.deposit(5).balance(), 5);
 }
 

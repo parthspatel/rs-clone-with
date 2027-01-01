@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Pinned because clippy's lints and the tests/ui/*.stderr snapshots both change
+  # between compiler releases. To move the pin, update the version here and run
+  # `TRYBUILD=overwrite cargo test --test compile_fail` with the new toolchain.
+  lint-and-test:
+    name: Lint and test (pinned)
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.0"
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: cargo package --locked
+
+  # Everything except the compiler-wording snapshots, on the oldest supported
+  # toolchain (`rust-version` in Cargo.toml) and on the latest stable.
+  compatibility:
+    name: Test (${{ matrix.toolchain }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: ["1.78.0", stable]
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - run: cargo test --locked --test clone_with_test --test patch_test --test sample_usage
+      - run: cargo test --locked --doc

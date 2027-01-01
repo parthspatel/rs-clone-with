@@ -42,11 +42,10 @@ mod tests {
     #[test]
     pub fn test_clone_bool() {
         let original = MyStruct::default();
-        let updated = original
-            .with_property3(true);
+        let updated = original.with_property3(true);
 
-        assert_eq!(original.property3, false);
-        assert_eq!(updated.property3, true);
+        assert!(!original.property3);
+        assert!(updated.property3);
     }
 
     #[test]
@@ -55,8 +54,7 @@ mod tests {
         let updated = original
             .with_property1(42)
             .with_property2("foo".to_string())
-            .with_property3(true)
-            ;
+            .with_property3(true);
 
         assert_eq!(original.property1, 0);
         assert_eq!(original.property2, "".to_string());
